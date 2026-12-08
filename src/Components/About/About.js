@@ -1,24 +1,49 @@
 import React from "react";
-const About = () => {
-  return (
-    <section id="about" className="about">
+import MicrosoftLogo from "../../assets/images/microsoft.svg";
+import CienaLogo from "../../assets/images/ciena.svg";
+import DailykitLogo from "../../assets/images/dailykit.svg";
+
+const highlights = [
+  ["Millions", "transactions supported through a zero-downtime SAP migration"],
+  ["3× faster", "netflow throughput improved from 40k/sec to 120k/sec"],
+  ["Event-driven", "onboarding platforms with scheduling, idempotency, and recovery"],
+  ["8 languages", "delivered through internationalized web applications"],
+];
+
+const About = () => (
+  <section id="about" className="about">
+    <div className="about__layout">
       <div className="about__card">
-        <h3 className="about__cardHeader">About Me</h3>
-        <div className="about__content">
-          <p className="about__cardContent">
-            Hey🙋‍♂, My name is Mohak Gadge, I am a person with deep knowledge
-            of data structures, algorithms, operating systems, database
-            management systems and well known web development
-            frameworks/libraries like React.js. I have strong a understanding of
-            Object oriented programming and design with experience in C++. I
-            have an experience of 4 months as a full stack intern where test
-            driven development was followed and it helped me to learn about the
-            software development tools and life cycle.
-          </p>
+        <p className="sectionEyebrow">A little about me</p>
+        <h3 className="about__cardHeader">Building systems people can rely on.</h3>
+        <p className="about__cardContent">
+          I’m Mohak Gadge, a Software Engineer II at Microsoft based in
+          Hyderabad. I work across distributed systems, data platforms,
+          telemetry, cloud migrations, and developer tooling. My earlier work
+          at Ciena focused on network data processing, performance, automation,
+          and production stability.
+        </p>
+        <div className="about__companies" aria-label="Companies I have worked with">
+          <span className="about__companiesLabel">Experience across</span>
+          <div className="companyMarks">
+            <div className="companyMarks">
+              <div className="companyMark"><img src={MicrosoftLogo} alt="Microsoft" /><span>Microsoft</span></div>
+              <div className="companyMark"><img src={CienaLogo} alt="Ciena" /><span>Ciena</span></div>
+              <div className="companyMark"><img src={DailykitLogo} alt="Dailykit" /><span>Dailykit</span></div>
+            </div>
+          </div>
         </div>
       </div>
-    </section>
-  );
-};
+      <div className="about__highlights">
+        {highlights.map(([value, detail]) => (
+          <div className="about__highlight" key={value}>
+            <strong>{value}</strong>
+            <span>{detail}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default About;

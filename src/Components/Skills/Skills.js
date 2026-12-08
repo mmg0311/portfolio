@@ -1,83 +1,70 @@
-import React from 'react'
-import js from '../../assets/images/js.svg';
-import cplus from '../../assets/images/c++.svg';
-import c from '../../assets/images/c.svg';
-import node from '../../assets/images/nodejs.svg';
-import spring from '../../assets/images/springboot.svg';
-import react from '../../assets/images/reactjs.svg';
-import redux from '../../assets/images/redux.svg';
-import graphql from '../../assets/images/graphql.svg';
-import firebase from '../../assets/images/firebase.svg';
-import figma from '../../assets/images/figma.svg';
-import mysql from '../../assets/images/mysql.svg';
-import postgresql from '../../assets/images/postgresql.svg';
-import aws from '../../assets/images/aws.svg';
-import html from '../../assets/images/html5.svg';
-import css from '../../assets/images/css.svg';
-const Skills = () => {
-   return (
-      <section id="skills" className="skills">
-         <div className="skills__container">
-            <div className="skills__header">
-               <h3>Skills </h3>
-            </div>
-            <div className="skills__content">
-               <div className="row">
-                  <div className="col">
-                     <img src={js} alt="" data-tip="JavaScript"/>
-                  </div>
-                  <div className="col">
-                     <img src={cplus} alt="" data-tip="C++"/>
-                     
-                  </div>
-                  <div className="col">
-                     <img src={c} alt="" data-tip="C"/>
-                  </div>
-                  <div className="col">
-                     <img src={node} alt="" data-tip="NodeJS"/>
-                  </div>
-                  <div className="col">
-                     <img src={spring} alt="" data-tip="Spring Boot"/>
-                  </div>
-               </div>
-               <div className="row">
-                  <div className="col">
-                     <img src={react} alt="" data-tip="ReactJS"/>
-                  </div>
-                  <div className="col">
-                     <img src={redux} alt="" data-tip="Redux"/>
-                  </div>
-                  <div className="col">
-                     <img src={graphql} alt="" data-tip="GraphQL"/>
-                  </div>
-                  <div className="col">
-                     <img src={firebase} alt="" data-tip="Firebase"/>
-                  </div>
-                  <div className="col">
-                     <img src={figma} alt="" data-tip="figma"/>
-                  </div>
-               </div>
-               <div className="row">
-                  <div className="col">
-                     <img src={mysql} alt="" data-tip="MYSQL"/>
-                  </div>
-                  <div className="col">
-                     <img src={postgresql} alt="" data-tip="PostgreSQL"/>
-                  </div>
-                  <div className="col">
-                     <img src={aws} alt="" data-tip="Amazon web services"/>
-                  </div>
-                  <div className="col">
-                     <img src={html} alt="" data-tip="HTML 5"/>
-                  </div>
-                  <div className="col">
-                     <img src={css} alt="" data-tip="CSS 3"/>
-                  </div>
-               </div>
-            </div>
-         </div>
-      </section>
-   )
-}
+import React from "react";
+import MicrosoftLogo from "../../assets/images/microsoft.svg";
+import CienaLogo from "../../assets/images/ciena.svg";
+import DailykitLogo from "../../assets/images/dailykit.svg";
 
-export default Skills
+const skillGroups = [
+  { label: "Languages", items: ["C++", "Python", "Java", "Bash", "C#"] },
+  { label: "Frameworks & APIs", items: ["React", "Spring Boot", "REST API", "Gtest"] },
+  { label: "Data", items: ["MySQL", "PostgreSQL", "ClickHouse"] },
+  { label: "Tools", items: ["Git", "Azure", "Postman", "Vim", "VS Code", "Figma"] },
+];
+
+const focusAreas = [
+  ["01", "Build for reliability", "Idempotency, failure recovery, observability, and production health."],
+  ["02", "Improve performance", "Data processing, traffic distribution, latency, and throughput."],
+  ["03", "Automate the routine", "Developer tooling and workflows that make teams move faster."],
+];
+
+const Skills = () => (
+  <section id="skills" className="skills">
+    <div className="skills__container">
+      <div className="skills__header">
+        <p className="sectionEyebrow">My toolkit</p>
+        <h3>Skills</h3>
+        <p>Tools and technologies I use to build reliable software.</p>
+      </div>
+      <div className="skills__layout">
+        <div className="skills__content">
+          {skillGroups.map((group) => (
+            <div className="skillGroup" key={group.label}>
+              <h4>{group.label}</h4>
+              <div className="skillGroup__items">
+                {group.items.map((skill) => (
+                  <span className="skillTag" key={skill}>{skill}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+        <aside className="skills__aside">
+          <div className="skills__asideTop">
+            <span>Engineering focus</span>
+            <span className="skills__status"><i></i> Always learning</span>
+          </div>
+          <div className="focusList">
+            {focusAreas.map(([number, title, detail]) => (
+              <div className="focusItem" key={number}>
+                <span className="focusItem__number">{number}</span>
+                <div>
+                  <h4>{title}</h4>
+                  <p>{detail}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="skills__companyStrip">
+            <span>Across teams at</span>
+            <div className="skills__companyMarks">
+              <div className="skills__companyMark"><span className="skills__companyLogo"><img src={MicrosoftLogo} alt="Microsoft" /></span><span>Microsoft</span></div>
+              <div className="skills__companyMark"><span className="skills__companyLogo skills__companyLogo--ciena"><img src={CienaLogo} alt="Ciena" /></span><span>Ciena</span></div>
+              <div className="skills__companyMark"><span className="skills__companyLogo skills__companyLogo--dailykit"><img src={DailykitLogo} alt="Dailykit" /></span><span>Dailykit</span></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+);
+
+export default Skills;

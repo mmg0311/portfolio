@@ -16,10 +16,9 @@ import { useState, useEffect } from "react";
 function App() {
   const [isLoading, setIsLoading] = useState(true);
   useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false);
-    }, 3000);
-  });
+    const timer = setTimeout(() => setIsLoading(false), 600);
+    return () => clearTimeout(timer);
+  }, []);
   return (
     <div className="app">
       {isLoading ? (

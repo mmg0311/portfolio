@@ -12,7 +12,7 @@ const Contact = () => {
     const r = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     /*sending email */
     // putting it in database for furthur use
-    if (r.test(email) && Boolean(name) && Boolean(message)) {
+    if (r.test(email) && Boolean(name.trim()) && Boolean(message.trim())) {
       db.collection("contacts")
         .add({ name, email, message })
         .then(() => {
@@ -61,7 +61,7 @@ const Contact = () => {
                   </a>
                 </li>
                 <li>
-                  <a href="https://www.linkedin.com/in/mohakgadge/">
+                    <a href="https://www.linkedin.com/in/mohakgadge/" target="_blank" rel="noreferrer">
                     <i className="fab fa-linkedin-in"></i> LinkedIn
                   </a>
                 </li>
@@ -81,24 +81,30 @@ const Contact = () => {
                 type="text"
                 id="fname"
                 name="name"
-                vlaue={name}
+                value={name}
+                required
+                autoComplete="name"
                 onChange={(e) => setName(e.target.value)}
               />
 
               <label htmlFor="mail">Email ID</label>
               <input
-                type="text"
+                type="email"
                 id="mail"
                 name="mailid"
                 value={email}
+                required
+                autoComplete="email"
                 onChange={(e) => setEmail(e.target.value)}
               />
 
-              <label htmlFor="subject">Subject</label>
+              <label htmlFor="subject">Message</label>
               <textarea
                 id="subject"
                 name="subject"
                 value={message}
+                required
+                rows="5"
                 onChange={(e) => setMessage(e.target.value)}
               />
               <button className="submit__btn" type="submit">
@@ -110,7 +116,7 @@ const Contact = () => {
         {success === "" ? (
           <></>
         ) : success === true ? (
-          <div className="alert success">
+          <div className="alert success" role="status" aria-live="polite">
             <p>
               <span>
                 <i className="far fa-check-circle fa-lg"></i> Thank you
@@ -119,7 +125,7 @@ const Contact = () => {
             </p>
           </div>
         ) : (
-          <div className="alert fail">
+          <div className="alert fail" role="alert" aria-live="assertive">
             <p>
               <span>
                 <i className="fas fa-exclamation-triangle"></i>{" "}

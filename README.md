@@ -1,70 +1,66 @@
-# Getting Started with Create React App
+# Mohak Gadge — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Personal portfolio for Mohak Gadge, a Software Engineer II at Microsoft. The site presents current experience, technical skills, selected projects, publication work, and contact links.
 
-## Available Scripts
+## Tech stack
 
-In the project directory, you can run:
+- React 17 with Create React App
+- Firebase Firestore for contact submissions
+- EmailJS for contact notifications
+- Firebase Hosting for deployment
 
-### `npm start`
+## Run locally
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+Requirements: Node.js 20+ and npm.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+```bash
+npm install
+npm start
+```
 
-### `npm test`
+Open [http://localhost:3000](http://localhost:3000).
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The project currently uses a compatibility flag for the legacy CRA/Webpack toolchain on newer Node versions. A future modernization pass can migrate the app to Vite and remove that compatibility layer.
 
-### `npm run build`
+## Environment variables
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+Create a `.env.local` file for local contact-form development. Do not commit it.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```env
+REACT_APP_FIREBASE_API_KEY=your-firebase-api-key
+REACT_APP_FIREBASE_DATABASE_URL=your-firebase-database-url
+REACT_APP_FIREBASE_SENDER_ID=your-firebase-sender-id
+REACT_APP_FIREBASE_APP_ID=your-firebase-app-id
+REACT_APP_FIREBASE_MEASUREMENT_ID=your-firebase-measurement-id
+REACT_APP_EMAILJS_SERVICE_ID=your-emailjs-service-id
+REACT_APP_EMAILJS_TEMPLATE_ID=your-emailjs-template-id
+REACT_APP_EMAILJS_USER_ID=your-emailjs-public-key
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Only variables prefixed with `REACT_APP_` are exposed by Create React App. Firebase web configuration values are not server secrets, but Firestore security rules must still protect the database.
 
-### `npm run eject`
+## Production build
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+```bash
+npm run build
+```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Deployment
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Firebase Hosting is already configured in [`firebase.json`](./firebase.json) and targets the `mohak-gadge` Firebase project:
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+```bash
+firebase login
+firebase use mohak-gadge
+npm run build
+firebase deploy --only hosting
+```
 
-## Learn More
+GitHub should remain the source-control and CI/CD home. Firebase Hosting is the better production host for this app because the repository already uses Firebase services and needs SPA rewrites; GitHub Pages can be considered later for a static-only version.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Validation
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```bash
+npm run build
+git diff --check
+```

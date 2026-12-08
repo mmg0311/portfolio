@@ -3,31 +3,34 @@ import ProjectCard from "./ProjectCard";
 const Project = () => {
   const projects = [
     {
-      title: "PICT Placement Module",
+      index: 1,
+      title: "Placement Automation Tool",
       detail:
-        "A web-based solution for automating placement activities under guidance of Prof. G.P.Potdar in team of 5.",
+        "A centralized platform for employers, students, and administrators to manage job postings, resume submissions, interview scheduling, and results.",
       git: "https://github.com/pictplacementmodule",
-      live: "https://placement-frontend.herokuapp.com/",
-      tech: "ReactJS,Spring Boot,MaterialUI,PostgreSQL",
-    },
-    {
-      title: "Developers Community",
-      detail:
-        "A platform where a user can post questions related to the project he/she is doing thereby building a community to help developers.",
-      git: "https://github.com/mmg0311/Developers-Community",
       live: "",
-      tech: "ReactJS,Framer Motion,Firebase,redux",
+      tech: "React,Spring Boot,REST API,PostgreSQL,Figma",
     },
     {
-      title: "Library Management System",
+      index: 2,
+      title: "Integrated Library System",
       detail:
-        "This is an enterprise resource planning system for a library, used to track items owned, orders made, bills paid, and patrons who have borrowed.",
+        "A web-based system for managing student data, books, borrowing transactions, reporting, tracking, and library financial services.",
       git: "https://github.com/mmg0311/E-bookFinder",
       live: "",
-      image: "../../assets/images/placementmodule.PNG",
-      tech: "jsp,servlet,HTml,CSS,Bootstrap,MySQL",
+      tech: "Java,Servlets,HTML,CSS,Bootstrap,MySQL",
     },
     {
+      index: 3,
+      title: "Developers Community",
+      detail:
+        "A community platform where developers can ask project questions and share knowledge with one another.",
+      git: "https://github.com/mmg0311/Developers-Community",
+      live: "",
+      tech: "React,Redux,Firebase",
+    },
+    {
+      index: 4,
       title: "Pomodoro Clock",
       detail:
         "This app is inspired by Pomodoro Technique which is a time management method developed by Francesco Cirillo.",

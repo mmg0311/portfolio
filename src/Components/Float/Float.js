@@ -1,13 +1,15 @@
-import React from 'react'
-const Float = () => {
-   return (
-      <div className="float">
-         <a href="https://drive.google.com/file/d/1NSwWu0qtjJfLXwB5mR-IVowIJlY0f1ty/view?usp=sharing" target="_blank">
-            <i className="fas fa-file fa-lg"></i>
-            <span>My Resume</span>
-         </a>
-      </div>
-   )
-}
+import React from "react";
 
-export default Float
+const resumeUrl = "https://drive.google.com/file/d/1NSwWu0qtjJfLXwB5mR-IVowIJlY0f1ty/view?usp=sharing";
+
+const Float = () => (
+  <div className="float">
+    <a href={resumeUrl} target="_blank" rel="noreferrer" aria-label="View Mohak Gadge resume">
+      <i className="fas fa-file-alt" aria-hidden="true"></i>
+      <span>View resume</span>
+      <i className="fas fa-arrow-up-right-from-square float__arrow" aria-hidden="true"></i>
+    </a>
+  </div>
+);
+
+export default Float;

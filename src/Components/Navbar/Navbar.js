@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Logo from "../../assets/images/logo.svg";
-import { Link, animateScroll as scroll } from "react-scroll";
+import { Link } from "react-scroll";
 const Navbar = () => {
   const [isOpen, setOpen] = useState(false);
   const handleClick = (e) => {
@@ -20,17 +20,17 @@ const Navbar = () => {
         </div>
         <ul className="navbar__right">
           <li>
-            <a href="https://www.linkedin.com/in/mohakgadge/" target="_blank">
+            <a href="https://www.linkedin.com/in/mohakgadge/" target="_blank" rel="noreferrer">
               <i className="fab fa-linkedin-in fa-lg"></i>
             </a>
           </li>
           <li>
-            <a href="http://github.com/mmg0311" target="_blank">
+            <a href="https://github.com/mmg0311" target="_blank" rel="noreferrer">
               <i className="fab fa-github fa-lg"></i>
             </a>
           </li>
           <li>
-            <a href="" onClick={handleClick}>
+            <a href="#menu" onClick={handleClick} aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}>
               {isOpen === false ? (
                 <i className="fas fa-bars fa-lg"></i>
               ) : (
